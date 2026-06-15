@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Personas</title>
+  <link rel="stylesheet" href="/variables.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Node.js + MongoDB Atlas</p>
+      <h1>CRUD de personas</h1>
+      <p class="hero-copy">
+        Registra, edita, elimina y visualiza datos almacenados directamente en MongoDB.
+      </p>
+    </section>
+
+    {{MESSAGE_BLOCK}}
+
+    <div class="crud-toolbar">
+      <button class="button button-primary button-create" type="button" id="toggle-form">
+        Crear
+      </button>
+    </div>
+
+    <section class="card form-card{{PANEL_HIDDEN_CLASS}}" id="form-panel" data-editing="{{IS_EDITING}}">
+      <div class="card-header">
+        <div>
+          <p class="card-kicker">{{PAGE_TITLE}}</p>
+          <h2>{{FORM_TITLE}}</h2>
+        </div>
+        {{EDIT_LINK}}
+      </div>
+
+      <form class="person-form" action="{{FORM_ACTION}}" method="POST" novalidate>
+        <label>
+          <span>Nombre</span>
+          <input type="text" name="nombre" value="{{FORM_NOMBRE}}" required />
+          <small class="field-error" data-error-for="nombre"></small>
+        </label>
+
+        <label>
+          <span>Apellido</span>
+          <input type="text" name="apellido" value="{{FORM_APELLIDO}}" required />
+          <small class="field-error" data-error-for="apellido"></small>
+        </label>
+
+        <label>
+          <span>Edad</span>
+          <input type="number" name="edad" min="0" value="{{FORM_EDAD}}" required />
+          <small class="field-error" data-error-for="edad"></small>
+        </label>
+
+        <label>
+          <span>Correo electronico</span>
+          <input
+            type="email"
+            name="correoElectronico"
+            value="{{FORM_CORREO}}"
+            required
+          />
+          <small class="field-error" data-error-for="correoElectronico"></small>
+        </label>
+
+        <p class="form-hint" data-form-hint></p>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">{{SUBMIT_LABEL}}</button>
+          {{CANCEL_LINK}}
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <p class="card-kicker">Registros guardados</p>
+          <h2>Listado</h2>
+        </div>
+        <p class="counter">{{PERSONA_COUNT}} persona(s)</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Edad</th>
+              <th>Correo electronico</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/crud-ui.js"></script>
+  <script src="/form-validation.js"></script>
+  <script src="/page-animations.js"></script>
+</body>
+</html>
